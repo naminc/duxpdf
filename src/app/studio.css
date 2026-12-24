@@ -1,0 +1,267 @@
+.title.compact {
+  display: flex;
+  text-align: left;
+  gap: 12px;
+  margin: 28px auto 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.compact h1 {
+  font-size: 27px;
+}
+.compact p {
+  font-size: 14px;
+}
+.progress {
+  position: sticky;
+  top: 10px;
+  z-index: 8;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  justify-content: center;
+  box-shadow: var(--shadow);
+}
+.progress + .layout,
+[inert] {
+  opacity: 0.6;
+}
+.related {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 298px;
+  gap: 18px;
+  align-items: start;
+}
+.layout.solo {
+  grid-template-columns: 1fr;
+}
+.desk {
+  border-radius: 15px;
+  padding: 18px;
+  background: var(--soft);
+  min-height: 410px;
+  min-width: 0;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 19px;
+  background: var(--page);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.panel h2 {
+  font-size: 18px;
+}
+.panel p {
+  font-size: 14px;
+}
+.settings {
+  position: sticky;
+  top: 12px;
+  max-height: 94vh;
+  overflow: auto;
+}
+.panel label,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 540;
+  min-width: 0;
+}
+.panel input,
+.panel select,
+textarea,
+.field input {
+  width: 100%;
+  font-weight: 400;
+  font-size: 14px;
+}
+.panel input[type="color"],
+.field input[type="color"] {
+  height: 40px;
+  padding: 3px;
+}
+.panel input[type="checkbox"],
+.field input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--brand);
+}
+.panel label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.panel pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+}
+.result {
+  max-width: 780px;
+  margin: 30px auto;
+  align-items: center;
+}
+.result .row {
+  justify-content: center;
+}
+.result h2 {
+  font-size: 25px;
+}
+.previews {
+  gap: 20px;
+  text-align: center;
+  font-size: 13px;
+}
+.previews .paper {
+  margin-top: 8px;
+}
+.desk .bar {
+  margin-top: 0;
+}
+.pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 12px;
+}
+.pages.big {
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  min-width: 0;
+}
+.thumb {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 6px;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 2px solid transparent;
+}
+.thumb.chosen {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+}
+.thumb.chosen small {
+  color: var(--brand);
+}
+.blank,
+.photo {
+  height: 185px;
+  width: 130px;
+  background: white center/contain no-repeat;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  margin: 90px auto;
+  overflow-wrap: anywhere;
+}
+.files {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.files .sortable {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 32px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.files span {
+  max-width: 240px;
+}
+.workspace button,
+.workspace a {
+  touch-action: manipulation;
+}
+.workspace button.grip {
+  touch-action: none;
+}
+.workspace .row strong {
+  overflow-wrap: anywhere;
+}
+.pages .row {
+  gap: 6px;
+}
+.pages .row small {
+  max-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pages .row button {
+  padding: 4px;
+}
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings {
+    position: static;
+    max-height: none;
+  }
+  .desk {
+    min-height: 0;
+    padding: 10px;
+  }
+  .title.compact {
+    gap: 8px;
+  }
+  .title.compact p {
+    width: 100%;
+  }
+  .pages {
+    grid-template-columns: repeat(auto-fill, minmax(min(135px, 100%), 1fr));
+    gap: 8px;
+  }
+  .workspace .row select {
+    max-width: 100%;
+  }
+  .pages .row small {
+    max-width: 55px;
+  }
+  .sortable {
+    padding-inline: 5px;
+  }
+  .pages.big {
+    grid-template-columns: 1fr;
+  }
+  .pages .item {
+    padding: 5px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .bar strong {
+    max-width: 70%;
+  }
+}

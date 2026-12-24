@@ -1,0 +1,186 @@
+.title {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  margin: 42px auto 30px;
+}
+.title h1 {
+  font-size: 34px;
+}
+.drop {
+  max-width: 720px;
+  min-height: 320px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border: 2px dashed var(--line);
+  border-radius: 20px;
+  background: var(--soft);
+}
+.drop svg {
+  color: var(--muted);
+}
+.drop.over {
+  border-color: var(--brand);
+}
+.drop.over > * {
+  pointer-events: none;
+}
+.workspace .privacy {
+  border: 0;
+}
+.error {
+  color: var(--brand);
+  text-align: center;
+  padding: 12px;
+}
+.bar {
+  background: var(--page);
+  padding: 10px;
+  border-radius: 10px;
+  margin: 10px auto;
+  overflow-wrap: anywhere;
+}
+.bar button,
+.bar a,
+.mini {
+  display: inline-flex;
+  gap: 5px;
+  padding: 7px;
+  min-height: 34px;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  border-radius: 7px;
+}
+.bar button:hover,
+.bar a:hover,
+.mini:hover {
+  background: var(--soft);
+}
+.bar svg {
+  width: 18px;
+  height: 18px;
+}
+.bar select,
+.bar input {
+  font-size: 13px;
+  padding: 6px;
+}
+.reader {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.reader .bar {
+  margin: 0;
+  gap: 5px;
+}
+.book {
+  height: 76vh;
+  gap: 0;
+  align-items: stretch;
+}
+.reader:fullscreen .book {
+  height: 90vh;
+}
+.book aside {
+  width: 144px;
+  overflow: auto;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.book aside button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  margin: 12px auto;
+}
+.focusPage .paper {
+  outline: 2px solid var(--brand);
+}
+.stage {
+  overflow: auto;
+  flex: 1;
+  padding: 16px;
+  background: color-mix(in srgb, var(--line) 60%, var(--soft));
+}
+.stage [data-page] {
+  padding: 0 0 18px;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.paper {
+  position: relative;
+  background: white;
+  box-shadow: 0 1px 6px #14152620;
+  max-width: 100%;
+  margin: auto;
+  flex-shrink: 0;
+  color: #191a20;
+  overflow: hidden;
+}
+.layers,
+.layers canvas,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  transform-origin: 0 0;
+  text-size-adjust: none;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+  user-select: text;
+  font-size: calc(var(--text-scale-factor) * var(--font-height, 0));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1))
+    scale(var(--min-font-size-inv));
+}
+.textLayer ::selection {
+  background: #357ee64a;
+}
+@media (max-width: 640px) {
+  .book aside {
+    width: 85px;
+    padding: 7px;
+  }
+  .bar {
+    gap: 4px;
+  }
+  .title {
+    margin: 28px auto 22px;
+  }
+  .title h1 {
+    font-size: 28px;
+  }
+  .title p {
+    font-size: 14px;
+  }
+  .reader .bar input {
+    width: 120px;
+  }
+}

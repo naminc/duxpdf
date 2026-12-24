@@ -155,3 +155,14 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# DuxPDF generated assets, previews and local tooling
+public/runtime/
+public/notices.txt
+next-env.d.ts
+test-results/
+playwright-report/
+tmp/
+.github/modernize/.runtime/
+.wrangler/
+artifacts/

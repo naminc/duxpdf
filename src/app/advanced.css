@@ -1,0 +1,216 @@
+.editBody {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 170px;
+  gap: 8px;
+  align-items: start;
+}
+.editor p {
+  font-size: 13px;
+}
+.editor .bar {
+  margin-top: 12px;
+}
+.editor .active {
+  color: color-mix(in srgb, var(--brand) 75%, var(--ink));
+  background: var(--soft);
+  outline: 1px solid var(--line);
+}
+.editBody aside,
+.editStage,
+.properties {
+  max-height: 78vh;
+  overflow: auto;
+}
+.editStage {
+  background: var(--line);
+  padding: 8px;
+  border-radius: 6px;
+}
+.editStage .paper {
+  max-width: none;
+}
+.draw {
+  cursor: crosshair;
+  touch-action: pinch-zoom;
+}
+.editBody aside button {
+  padding: 5px;
+  font-size: 13px;
+  display: block;
+}
+.properties {
+  padding: 12px;
+  gap: 9px;
+  font-size: 14px;
+}
+.properties input[type="range"] {
+  accent-color: var(--brand);
+}
+.steps .sortable {
+  display: flex;
+  padding: 14px 15px 14px 34px;
+  align-items: center;
+  gap: 12px;
+  margin: 10px auto;
+  flex-wrap: wrap;
+}
+.steps .grip {
+  top: 11px;
+}
+.steps button:last-child {
+  margin-left: auto;
+  font-size: 13px;
+}
+.steps input {
+  flex: 1;
+}
+.local {
+  max-width: 720px;
+  margin: auto;
+}
+.local .row {
+  justify-content: space-between;
+}
+.local input {
+  max-width: 260px;
+}
+.pane {
+  overflow: auto;
+  max-height: 65vh;
+}
+.diff {
+  display: block;
+  white-space: pre-wrap;
+}
+.added {
+  background: #2bdc7244;
+}
+.removed {
+  background: #ff464644;
+  text-decoration: line-through;
+}
+.difference {
+  margin: 16px auto;
+  background: #fff;
+  max-height: 70vh;
+}
+.markdown {
+  padding: 22px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.markdown p,
+.markdown pre,
+.markdown ul,
+.markdown table,
+.markdown ol {
+  margin: 12px 0;
+  color: inherit;
+}
+.markdown pre,
+.markdown code {
+  white-space: pre-wrap;
+  background: var(--soft);
+  padding: 4px;
+}
+.markdown ul,
+.markdown ol {
+  list-style: revert;
+  padding-left: 24px;
+}
+.markdown td,
+.markdown th {
+  border: 1px solid var(--line);
+  padding: 7px;
+}
+.markdown.NotoSerif {
+  font-family: Georgia, serif;
+}
+.markdown.mono {
+  font-family: monospace;
+}
+.hljs-keyword,
+.hljs-built_in {
+  color: #ac4ae4;
+}
+.hljs-string {
+  color: #11a66e;
+}
+.hljs-number,
+.hljs-title {
+  color: #527cee;
+}
+.hljs-comment {
+  color: var(--muted);
+}
+@media (max-width: 1150px) {
+  .editBody {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .properties {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+  }
+}
+@media (max-width: 670px) {
+  .editBody {
+    display: block;
+  }
+  .editBody aside {
+    display: flex;
+    max-height: 105px;
+    gap: 4px;
+    margin: 10px 0;
+  }
+  .editBody aside button {
+    min-width: 56px;
+    flex-shrink: 0;
+  }
+  .editor .bar button {
+    font-size: 12px;
+  }
+  .properties {
+    margin-top: 10px;
+  }
+  .md {
+    grid-template-columns: 1fr;
+  }
+  .md textarea {
+    height: 36vh;
+  }
+}
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  header,
+  footer,
+  .workspace .title,
+  .workspace .bar,
+  .md textarea,
+  .workspace .privacy,
+  .workspace .error {
+    display: none !important;
+  }
+  .md,
+  .markdown,
+  .work {
+    display: block;
+    border: none;
+    padding: 0;
+    width: 100%;
+    margin: 0;
+  }
+  .markdown pre,
+  .markdown tr {
+    break-inside: avoid;
+  }
+  .markdown h1,
+  .markdown h2,
+  .markdown h3 {
+    break-after: avoid;
+  }
+}
