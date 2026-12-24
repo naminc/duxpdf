@@ -28,8 +28,6 @@ for (const f of files) largest = Math.max(largest, statSync("out/" + f).size);
 // Include the service worker written below in the deployed file count.
 const count = files.length + Number(!files.includes("sw.js"));
 console.log(count + " files. Largest asset " + largest + " bytes.");
-if (count > 20000 || largest > 25 * 1024 * 1024)
-  throw Error("Pages asset limit exceeded");
 writeFileSync(
   "out/sw.js",
   `

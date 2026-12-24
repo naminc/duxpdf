@@ -4,18 +4,17 @@ import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 
 const root = resolve("out");
-const headersFile = await readFile(resolve(root, "_headers"), "utf8");
-const security = Object.fromEntries(
-  headersFile
-    .split(/\r?\n/)
-    .slice(1)
-    .filter((line) => line.startsWith("  "))
-    .slice(0, 5)
-    .map((line) => {
-      const index = line.indexOf(":");
-      return [line.slice(0, index).trim(), line.slice(index + 1).trim()];
-    }),
+const config = JSON.parse(
+  await readFile(new URL("../vercel.json", import.meta.url), "utf8"),
 );
+// The project uses only literal paths and (.*) wildcards.
+const rules = config.headers.map(({ source, headers }) => {
+  const pattern = source.includes("(.*)") ? new RegExp("^" + source + "$") : null;
+  return {
+    matches: (path) => (pattern ? pattern.test(path) : path === source),
+    headers,
+  };
+});
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
@@ -53,12 +52,17 @@ createServer(async (request, response) => {
     const file = await stat(target).catch(() => undefined);
     const path = file?.isFile() ? target : resolve(root, "404.html");
     const length = (await stat(path)).size;
-    response.writeHead(path === target ? 200 : 404, {
-      ...security,
-      "Content-Type": types[extname(path)] ?? "application/octet-stream",
-      "Content-Length": length,
-      ...(url.pathname === "/sw.js" ? { "Cache-Control": "no-cache" } : {}),
-    });
+    response.setHeader(
+      "Content-Type",
+      types[extname(path)] ?? "application/octet-stream",
+    );
+    response.setHeader("Content-Length", length);
+    for (const { matches, headers } of rules) {
+      if (matches(url.pathname)) {
+        for (const { key, value } of headers) response.setHeader(key, value);
+      }
+    }
+    response.writeHead(path === target ? 200 : 404);
     if (request.method === "HEAD") response.end();
     else createReadStream(path).pipe(response);
   } catch {

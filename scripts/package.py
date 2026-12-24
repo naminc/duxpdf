@@ -7,7 +7,7 @@ dest = root / "artifacts"
 dest.mkdir(exist_ok=True)
 source_items = [
     ".github/workflows", ".gitignore", ".node-version", "src", "scripts", "tests",
-    "public/manifest.webmanifest", "public/icon.svg", "public/_headers",
+    "public/manifest.webmanifest", "public/icon.svg", "vercel.json", "docs",
     "public/fonts", "public/licenses", "public/duximage-license.txt",
     "package.json", "package-lock.json", "tsconfig.json", "components.json",
     "next.config.ts", "postcss.config.mjs", "eslint.config.mjs", "playwright.config.ts",
@@ -15,7 +15,7 @@ source_items = [
 ]
 source_items.extend(path.name for path in root.glob("*.md"))
 for name, base, paths in [
-    ("DuxPDF-Cloudflare.zip", root / "out", [root / "out"]),
+    ("DuxPDF-static.zip", root / "out", [root / "out"]),
     ("DuxPDF-source.zip", root, [root / item for item in source_items]),
 ]:
     target = dest / name
@@ -29,7 +29,8 @@ for name, base, paths in [
         assert not archive.testzip()
         files = set(archive.namelist())
         if base == root:
-            assert {"package-lock.json", "src/engine/pdf.worker.ts", ".github/workflows/ci.yml"} <= files
+            assert {"package-lock.json", "src/engine/pdf.worker.ts", ".github/workflows/ci.yml",
+                    "vercel.json", "docs/DEPLOYMENT.md"} <= files
         else:
-            assert {"index.html", "_headers", "vi/index.html", "sw.js", "runtime/qpdf.wasm"} <= files
+            assert {"index.html", "vi/index.html", "sw.js", "runtime/qpdf.wasm"} <= files
         print(name, len(files), target.stat().st_size, "bytes")

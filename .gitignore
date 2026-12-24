@@ -164,5 +164,5 @@ test-results/
 playwright-report/
 tmp/
 .github/modernize/.runtime/
-.wrangler/
+.vercel/
 artifacts/

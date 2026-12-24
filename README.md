@@ -35,7 +35,11 @@ npm run test:e2e
 npm start
 ```
 
-Run `python scripts/package.py` after the build to produce separate source and Cloudflare ZIPs in `artifacts/`. The Python packaging step uses only the standard library.
+Run `python scripts/package.py` after the build to create `DuxPDF-source.zip` and `DuxPDF-static.zip` in `artifacts/`.
+
+## Deploy on Vercel
+
+Import `naminc/duxpdf` into Vercel with `main` as the production branch. [vercel.json](vercel.json) runs `npm ci` and `npm run build`, then serves the Next.js static export from `out/`. See the [deployment guide](docs/DEPLOYMENT.md) for domain setup and preview checks.
 
 The production preview at [127.0.0.1:3196](http://127.0.0.1:3196/) serves the static `out/` tree with the configured security headers. E2E starts its own preview if necessary. With a preview running, `node scripts/inspect.mjs` exercises mobile layout, accessibility, a synthetic 150-page PDF and raster redaction, leaving screenshots and a PDF in ignored `tmp/`.
 
@@ -48,7 +52,7 @@ For additional verification, run `node scripts/site-check.mjs` after building. W
 - **Split** accepts ordered ranges such as `1,4-6` and separate groups such as `1-2;3,5`. Multiple outputs download together as ZIP.
 - **Edit and sign** place visual overlays. Select a mark to adjust its size, rotation and opacity. Verify the resulting PDF before sharing. Use dedicated raster redaction when the original content must be discarded.
 - **Workflows** merge first for a combined result. Omit Merge to run every input separately. Review the confirmation before running.
-- **Offline use** depends on assets already loaded and cached. See [browser coverage](BROWSERS.md).
+- **Offline use** depends on assets already loaded and cached. See [browser coverage](docs/BROWSERS.md).
 
 ## Tóm tắt tiếng Việt
 
@@ -56,7 +60,7 @@ Mở [giao diện tiếng Việt](http://localhost:3000/vi/), chọn công cụ 
 
 ## Project notes
 
-[Architecture](ARCHITECTURE.md) · [Feasibility](FEASIBILITY.md) · [Security](SECURITY.md) · [Deployment](DEPLOYMENT.md) · [Limitations and roadmap](LIMITATIONS.md) · [Licenses](THIRD_PARTY_LICENSES.md) · [Contributing](CONTRIBUTING.md)
+[Architecture](docs/ARCHITECTURE.md) · [Feasibility](docs/FEASIBILITY.md) · [Security](docs/SECURITY.md) · [Deployment](docs/DEPLOYMENT.md) · [Limitations and roadmap](docs/LIMITATIONS.md) · [Licenses](docs/THIRD_PARTY_LICENSES.md) · [Contributing](docs/CONTRIBUTING.md)
 
 Made with care by StackDux.
 
