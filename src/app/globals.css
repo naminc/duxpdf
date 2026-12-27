@@ -525,6 +525,14 @@ select {
   }
 }
 @media (max-width: 780px) {
+  .ecosystemTrigger {
+    width: 38px;
+    padding: 0;
+  }
+  .ecosystemLabel,
+  .ecosystemChevron {
+    display: none;
+  }
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -666,10 +674,6 @@ select {
   }
   header .icon {
     width: 30px;
-  }
-  .ecosystemTrigger {
-    padding-inline: 6px;
-    gap: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

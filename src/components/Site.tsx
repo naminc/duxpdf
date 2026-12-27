@@ -119,13 +119,18 @@ function Header({ vi, slug, t }: { vi: boolean; slug: string; t: T }) {
             <button
               type="button"
               className="btn ecosystemTrigger"
+              aria-label="StackDux"
               aria-expanded={menu === "ecosystem"}
               aria-controls="stackdux-products"
               onClick={(event) => toggle("ecosystem", event)}
             >
               <LayoutGrid size={16} aria-hidden="true" />
-              StackDux
-              <ChevronDown size={14} aria-hidden="true" />
+              <span className="ecosystemLabel">StackDux</span>
+              <ChevronDown
+                className="ecosystemChevron"
+                size={14}
+                aria-hidden="true"
+              />
             </button>
             <div
               className="popover ecosystemPopover"
