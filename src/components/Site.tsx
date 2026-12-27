@@ -1,10 +1,17 @@
 "use client";
-import { useEffect, useState } from "react";
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowUpRight,
   ArrowRight,
+  Check,
   ChevronDown,
   Globe,
   Moon,
@@ -26,6 +33,7 @@ import {
   tr,
   href,
   info,
+  origin,
   resolveTool,
   ecosystem,
 } from "@/lib/tools";
@@ -41,25 +49,56 @@ const brand = (
 function Header({ vi, slug, t }: { vi: boolean; slug: string; t: T }) {
   const [menu, open] = useState(""),
     [theme, set] = useState("system");
+  const trigger = useRef<HTMLButtonElement>(null);
+  function toggle(name: string, event: MouseEvent<HTMLButtonElement>) {
+    trigger.current = event.currentTarget;
+    open((current) => (current === name ? "" : name));
+  }
+  function focusProduct(event: ReactKeyboardEvent<HTMLDivElement>) {
+    if (
+      menu !== "ecosystem" ||
+      (event.key !== "ArrowDown" && event.key !== "ArrowUp")
+    )
+      return;
+    const links = Array.from(
+      event.currentTarget.querySelectorAll("a"),
+    );
+    const current = links.findIndex((link) => link === document.activeElement);
+    const next =
+      event.key === "ArrowDown"
+        ? (current + 1) % links.length
+        : (current <= 0 ? links.length : current) - 1;
+    event.preventDefault();
+    links[next]?.focus();
+  }
+
   useEffect(() => {
     queueMicrotask(() =>
       set(document.documentElement.dataset.theme || "system"),
     );
-    function close(e: Event) {
-      if (
-        e instanceof KeyboardEvent
-          ? e.key === "Escape"
-          : !(e.target as Element).closest(".navmenu")
-      )
+  }, []);
+  useEffect(() => {
+    if (!menu) return;
+    const button = trigger.current;
+    const container = button?.closest(".navmenu");
+    function closeOutside(event: Event) {
+      if (event.target instanceof Node && !container?.contains(event.target))
         open("");
     }
-    document.addEventListener("click", close);
-    document.addEventListener("keydown", close);
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      open("");
+      button?.focus();
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
     return () => {
-      document.removeEventListener("click", close);
-      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
     };
-  }, []);
+  }, [menu]);
   const nav = ["tools", "editor", "reader", "workflows", "about"].map((k) => (
     <Link key={k} href={href(vi, k)}>
       {t(
@@ -76,6 +115,42 @@ function Header({ vi, slug, t }: { vi: boolean; slug: string; t: T }) {
         <Link href={href(vi)}>{brand}</Link>
         <nav className="row">{nav}</nav>
         <div className="row end">
+          <div className="navmenu" onKeyDown={focusProduct}>
+            <button
+              type="button"
+              className="btn ecosystemTrigger"
+              aria-expanded={menu === "ecosystem"}
+              aria-controls="stackdux-products"
+              onClick={(event) => toggle("ecosystem", event)}
+            >
+              <LayoutGrid size={16} aria-hidden="true" />
+              StackDux
+              <ChevronDown size={14} aria-hidden="true" />
+            </button>
+            <div
+              className="popover ecosystemPopover"
+              id="stackdux-products"
+              hidden={menu !== "ecosystem"}
+            >
+              {ecosystem.map(([name, url]) =>
+                url === origin ? (
+                  <Link
+                    key={name}
+                    href={href(vi)}
+                    aria-current="true"
+                    onClick={() => open("")}
+                  >
+                    {name}
+                    <Check size={16} aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <a key={name} href={url} onClick={() => open("")}>
+                    {name}
+                  </a>
+                ),
+              )}
+            </div>
+          </div>
           <Link
             className="lang"
             href={href(!vi, slug)}
@@ -89,7 +164,7 @@ function Header({ vi, slug, t }: { vi: boolean; slug: string; t: T }) {
               className="icon"
               aria-label={t("Theme|Giao diện")}
               aria-expanded={menu === "theme"}
-              onClick={() => open(menu ? "" : "theme")}
+              onClick={(event) => toggle("theme", event)}
             >
               <Moon className="moon" size={19} />
               <Sun className="sun" size={19} />
@@ -127,9 +202,10 @@ function Header({ vi, slug, t }: { vi: boolean; slug: string; t: T }) {
             <button
               aria-label="Menu"
               className="icon"
-              onClick={() => open(menu ? "" : "nav")}
+              aria-expanded={menu === "nav"}
+              onClick={(event) => toggle("nav", event)}
             >
-              {menu ? <X /> : <Menu />}
+              {menu === "nav" ? <X /> : <Menu />}
             </button>
             {menu === "nav" && (
               <div className="popover">
@@ -453,14 +529,6 @@ export default function Site({ vi, slug }: { vi: boolean; slug: string }) {
               {t("Third-party licenses|Giấy phép bên thứ ba")}
             </a>
             <a href="https://github.com/naminc/duxpdf">GitHub</a>
-          </div>
-          <div>
-            {ecosystem.map(([n, url]) => (
-              <a key={n} href={url}>
-                {n}
-                <ArrowUpRight size={13} />
-              </a>
-            ))}
           </div>
         </div>
       </footer>
