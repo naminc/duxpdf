@@ -298,6 +298,4 @@ export const ecosystem = [
   ["DuxBooth", "https://booth.stackdux.com"],
   ["DuxImage", "https://image.stackdux.com"],
   ["DuxShot", "https://shot.stackdux.com"],
-  ["DuxPDF", origin],
-  ["DuxQR", "https://qr.stackdux.com"],
 ];

@@ -231,29 +231,6 @@ header button {
   font-size: 13px;
   border-radius: 9px;
 }
-.ecosystemTrigger {
-  height: 38px;
-  padding: 0 10px;
-  gap: 6px;
-  font-size: 13px;
-  border-radius: 9px;
-}
-.ecosystemPopover {
-  min-width: 176px;
-}
-.ecosystemPopover > a {
-  justify-content: space-between;
-  border-radius: 7px;
-}
-.ecosystemPopover > a:hover,
-.ecosystemPopover > a:focus-visible,
-.ecosystemPopover > [aria-current] {
-  background: var(--soft);
-}
-.ecosystemPopover > [aria-current] {
-  color: var(--brand);
-  font-weight: 600;
-}
 .button-primary {
   background: #e42529;
   border-color: #da2024;
@@ -433,7 +410,7 @@ footer {
 }
 footer .wide {
   display: grid;
-  grid-template-columns: 2fr repeat(2, 1fr);
+  grid-template-columns: 2fr repeat(3, 1fr);
   font-size: 14px;
   gap: 24px;
   color: var(--muted);
@@ -499,15 +476,13 @@ select {
 .prose p {
   margin: 14px 0 24px;
 }
-@media (max-width: 1140px) {
+@media (max-width: 1000px) {
   .wide nav {
     display: none;
   }
   .mobile {
     display: block;
   }
-}
-@media (max-width: 1000px) {
   .cards {
     gap: 12px;
   }
@@ -525,14 +500,6 @@ select {
   }
 }
 @media (max-width: 780px) {
-  .ecosystemTrigger {
-    width: 38px;
-    padding: 0;
-  }
-  .ecosystemLabel,
-  .ecosystemChevron {
-    display: none;
-  }
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -651,29 +618,6 @@ select {
   }
   .hero .badge {
     font-size: 11px;
-  }
-}
-@media (max-width: 420px) {
-  header .wide.row {
-    width: 94%;
-  }
-  header .wide.row,
-  header .end {
-    gap: 4px;
-  }
-  header .brand {
-    gap: 5px;
-    font-size: 17px;
-  }
-  header .logo {
-    width: 26px;
-    height: 26px;
-  }
-  header .lang svg {
-    display: none;
-  }
-  header .icon {
-    width: 30px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
